@@ -1,4 +1,4 @@
-Rule Engine System – Assessment Report
+**Rule Engine System – Assessment Report**
 1. Introduction
 
 This project is a Rule Engine System developed using Core PHP (OOP, PHP 8+) and MySQL. The system is designed to manage rules, organize them into groups, and maintain hierarchical relationships between rules with strict validation constraints.
@@ -63,6 +63,7 @@ CREATE TABLE rules (
   name VARCHAR(255) NOT NULL,
   type ENUM('condition', 'decision') NOT NULL
 );
+
 6.2 Rule Groups Table
 
 Stores rule grouping information.
@@ -86,6 +87,7 @@ CREATE TABLE rule_assignments (
   FOREIGN KEY (rule_id) REFERENCES rules(id),
   FOREIGN KEY (parent_id) REFERENCES rule_assignments(id)
 );
+
 7. Business Rules & Constraints
 
 The system enforces the following rules:
