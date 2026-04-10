@@ -94,31 +94,38 @@ The system enforces the following rules:
 
 7.1 Tier Limitation
 Maximum allowed hierarchy depth is 3 tiers
+
 7.2 Rule Type Constraints
 Condition Rule
 Can have child rules
 Must have at least one child when acting as parent
 Decision Rule
 Cannot have child rules
+
 7.3 Rule Reuse Constraint
 A rule can be reused across different groups
 A rule cannot be reused under the same parent node
+
 7.4 Hierarchy Integrity
 Parent-child relationships are strictly maintained
 Circular dependency is prevented
+
 8. Core Functionalities
 8.1 Create Group
 Allows creation of new rule groups
 Rules can be assigned during creation
+
 8.2 View Group Hierarchy
 Displays rules in tree structure format
 Maintains order using sort_order
 Shows proper tier-based indentation
+
 8.3 Edit Rule Assignments
 Modify existing hierarchy
 Add/remove rules dynamically
 Save updated structure
-9. Validation System
+
+10. Validation System
 
 Validation is handled in:
 
@@ -128,27 +135,34 @@ RuleAssignmentService.php
 Validations include:
 
 Tier limit check (max 3 levels)
+
 Rule type validation
+
 Parent-child rule compatibility
+
 Duplicate rule under same parent prevention
+
 10. Design Patterns Used
 Repository Pattern → Database abstraction
 Service Layer Pattern → Business logic separation
 Interface-based Design → Loose coupling
 Dependency Injection (Container.php) → Scalable architecture
-11. Key Challenges Solved
+
+12. Key Challenges Solved
 Designing hierarchical data structure in relational database
 Enforcing multi-level (3-tier) constraints
 Managing parent-child rule relationships
 Preventing invalid rule assignments
 Maintaining ordered rule display
-12. Future Enhancements
+
+13. Future Enhancements
 Drag & drop UI for rule hierarchy
 REST API layer
 Role-based access control
 Audit logs for rule changes
 Unit testing using PHPUnit
 Performance optimization for large rule sets
-13. Conclusion
+
+14. Conclusion
 
 This Rule Engine System demonstrates a scalable and structured approach to managing hierarchical business rules using Core PHP. The architecture ensures clean separation of concerns, strong validation mechanisms, and flexibility for future enhancements.
